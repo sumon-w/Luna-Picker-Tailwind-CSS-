@@ -1,0 +1,269 @@
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css');
+
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f3f4f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #1E40AF;
+    color: white;
+    transition: background-color 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s ease-in-out;
+}
+
+nav a:hover {
+    color: #f38f1d;
+}
+
+/* Menu Toggle */
+#menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+#menu {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Menu toggle for mobile */
+    #menu-toggle {
+        display: block;
+        color: white;
+    }
+
+    #menu {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: #1E40AF;
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    /* Show menu when toggled */
+    #menu.hidden {
+        display: none;
+    }
+
+    #menu.show {
+        display: flex;
+    }
+
+    /* Ensure navigation items behave well */
+    nav a {
+        padding: 0.5rem;
+        font-size: 1.2rem;
+    }
+}
+
+/* Scroll to Top Button */
+.top {
+    border: 1px solid #000;
+    display: block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 100%;
+    transition: all 0.5s;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+}
+
+.top:hover {
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* Section Styles */
+section {
+    padding: 48px 16px;
+    transition: background-color 0.3s ease-in-out;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+section:hover {
+    background-color: #F0F8FF;
+}
+
+/* About Us Section */
+#about-us h1 {
+    font-size: 2.5rem;
+    color: #1E3A8A;
+    transition: color 0.3s ease-in-out;
+    text-align: center;
+}
+
+#about-us p {
+    color: #6B7280;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Team Member Cards */
+.grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid div {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.grid div:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
+}
+
+.grid img {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin: 0 auto;
+    display: block;
+}
+
+.grid h3 {
+    margin: 16px 0 8px;
+    font-size: 1.25rem;
+    color: #1E3A8A;
+    text-align: center;
+}
+
+.grid p {
+    color: #6B7280;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: #1E40AF;
+    color: white;
+    text-align: center;
+    padding: 16px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Menu Toggle */
+#menu-toggle {
+    display: none;
+    cursor: pointer;
+  }
+  
+  #menu {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    /* Hide title and only show logo and menu on hover */
+    #menu-toggle:hover ~ .flex #title {
+      display: none; /* Hide title */
+    }
+  
+    #menu-toggle:hover ~ .flex #logo {
+      display: block; /* Show logo */
+    }
+  
+    #menu {
+      display: none; /* Hidden by default */
+      flex-direction: column;
+      align-items: flex-start;
+      background-color: #1E40AF;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+  
+    #menu-toggle {
+      display: block; /* Show the toggle button on smaller screens */
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+  
+    /* Ensure only one display rule applies when toggling */
+    #menu.hidden {
+      display: none; /* Ensure menu stays hidden */
+    }
+  
+    #menu.show {
+      display: flex; /* Show menu as a flex container */
+    }
+  
+    header h2 {
+      font-size: 2rem;
+    }
+  
+    #about h1 {
+      font-size: 2rem;
+    }
+  
+    #aim-objectives h3 {
+      font-size: 1.8rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  
+    header nav ul {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
